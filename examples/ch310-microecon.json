@@ -1,0 +1,405 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "ch310-microecon-2026",
+  "learnerName": "CH-310 Student",
+  "domain": "Microeconomics",
+  "courseTitle": "CH-310 Microeconomics — Mastery & Wildcard Kit",
+  "focusSummary": "High-friction CH-310 drills on tax & subsidy wedges, Laffer revenue elasticity, trade & quota rents, utility & externalities, cost curves, monopoly price discrimination, and cartel deviation.",
+  "modeLabels": ["Triage", "Anatomy", "Drill", "Reference"],
+  "mediaLinks": [],
+  "triage": [
+    {
+      "id": "tr-1",
+      "tag": "Tax Wedge & Equivalence",
+      "misconception": "Thinking statutory incidence (buyer vs. seller) changes market prices or tax burden",
+      "scenario": "In the soft-ice market (P* = $3.00, Q* = 100), the government replaces a $0.50 per-cone tax paid by sellers with a $0.50 per-cone tax paid by buyers.",
+      "question": "How do the new consumer price P_C, producer price P_P, and equilibrium quantity Q* compare across the two policies?",
+      "options": [
+        "P_C, P_P, and Q* remain identical; only who remits the tax changes",
+        "P_C rises more and P_P stays higher when buyers remit the tax",
+        "Supply shifts left under both policies, leaving P_C unchanged at $3.00",
+        "Tax burden shifts fully onto sellers when demand is less elastic than supply"
+      ],
+      "answerIndex": 0,
+      "explanation": "Whether levied on buyers or sellers, a $0.50 unit tax drives the exact same wedge P_C = P_P + 0.50 ($3.30 vs. $2.80, Q* = 90). Statutory remittance does not alter economic tax incidence, which depends solely on relative elasticities.",
+      "crossCheck": "Verify P_C - P_P = $3.30 - $2.80 = $0.50 and recall the inelastic side bears the heavier share."
+    },
+    {
+      "id": "tr-2",
+      "tag": "Subsidies vs. Externalities",
+      "misconception": "Assuming a unit subsidy creates net total surplus in a competitive market with no externalities",
+      "scenario": "In the ice-cream cone market with no externalities, the government pays consumers a unit subsidy S per cone, shifting demand right and raising Q* from Q1* to Q2*.",
+      "question": "What happens to consumer surplus (CS), producer surplus (PS), and total surplus (TS) after accounting for government spending S * Q2*?",
+      "options": [
+        "CS and PS both increase, yet total surplus falls by a deadweight loss triangle",
+        "CS and PS both increase, raising total surplus by the subsidy payment S * Q2*",
+        "CS increases while PS falls, leaving total surplus unchanged in equilibrium",
+        "Consumer price P_C rises above producer price P_P by the full subsidy S"
+      ],
+      "answerIndex": 0,
+      "explanation": "With a subsidy, P_C = P_P - S drops while P_P rises, so CS (+F, +E) and PS (+B, +C) expand. However, government outlay -(F + E + B + C + D) exceeds those gains, creating deadweight loss -D (unlike a corrective subsidy for a positive externality).",
+      "crossCheck": "Check Tutorial 7 welfare areas: ΔCS + ΔPS - Subsidy Outlay = (F+E) + (B+C) - (F+E+B+C+D) = -D."
+    },
+    {
+      "id": "tr-3",
+      "tag": "Laffer Curve & Revenue Elasticity",
+      "misconception": "Raising a tax rate always increases government tax revenue",
+      "scenario": "Healthy-Island taxes hamburgers at t = €1.50 per burger under demand Q_D = 24 - 8 P_C and flat supply P_P = €1. At t = €1.50, tax revenue elasticity ε_t^TR is strictly negative.",
+      "question": "Which marginal adjustment to the tax rate t improves both government revenue and market efficiency?",
+      "options": [
+        "Decrease t marginally to raise tax revenue and shrink deadweight loss",
+        "Increase t marginally to raise tax revenue and shrink deadweight loss",
+        "Hold t at €1.50 to stay at the peak of the Laffer curve",
+        "Switch remittance from consumers to producers to make ε_t^TR positive"
+      ],
+      "answerIndex": 0,
+      "explanation": "With Q(t) = 16 - 8t, revenue R(t) = 16t - 8t^2 peaks at t = €1.00 (R = €8). At t = €1.50 the island sits on the right side of the Laffer curve (ε_t^TR = -2), so cutting t both increases tax revenue and reduces deadweight loss.",
+      "crossCheck": "Evaluate R(1.5) = 1.5*(16 - 12) = €6 vs. R(1.0) = 1.0*(16 - 8) = €8."
+    },
+    {
+      "id": "tr-4",
+      "tag": "Trade & Import Quotas",
+      "misconception": "Treating free import quota licenses as welfare-identical to a tariff from the domestic perspective",
+      "scenario": "A small importing country (P_W < P_D) restricts steel imports via a binding import quota and distributes the import licenses to foreign exporters for free.",
+      "question": "How does the domestic welfare loss under free licenses compare to a tariff producing the same domestic price?",
+      "options": [
+        "Domestic welfare loses both deadweight triangles (D, F) and quota rents (E/E')",
+        "Domestic welfare loses only deadweight triangles (D, F) while keeping rents (E/E')",
+        "Domestic welfare gains area D from higher domestic steel production",
+        "Domestic total surplus remains equal to autarky total surplus (A + B + C)"
+      ],
+      "answerIndex": 0,
+      "explanation": "In Tutorial 8, when quota licenses are sold at the price gap (P_quota - P_W), domestic government collects area E/E' just like tariff revenue, limiting domestic loss to -(D + F). When licenses are given away free, area E/E' is also lost from domestic welfare: -(D + E/E' + F).",
+      "crossCheck": "Compare TS_free_quota = CS + PS = A+B+C+G against TS_sold_quota = CS + PS + QR = A+B+C+G+E/E'."
+    },
+    {
+      "id": "tr-5",
+      "tag": "Opportunity & Sunk Costs",
+      "misconception": "Treating forgone rental income as zero cost or letting sunk costs alter marginal decisions",
+      "scenario": "Suppose you own your firm's office building outright, and market equilibrium office rent rises by €500 per month while your revenues and cash bills stay constant.",
+      "question": "How does the €500 market rent increase affect your monthly accounting profit and economic profit?",
+      "options": [
+        "Accounting profit stays unchanged; economic profit falls by €500 per month",
+        "Both accounting profit and economic profit fall by €500 per month",
+        "Economic profit stays unchanged; accounting profit falls by €500 per month",
+        "Both accounting profit and economic profit stay unchanged for an owner"
+      ],
+      "answerIndex": 0,
+      "explanation": "Because you own the office, no direct cash outlay changes, leaving explicit costs and accounting profit untouched. However, the implicit opportunity cost of not renting the office out rises by €500, reducing economic profit by €500.",
+      "crossCheck": "Recall Lecture 13: Economic profit = Revenue - (Explicit cost + Implicit cost)."
+    },
+    {
+      "id": "tr-6",
+      "tag": "Shutdown vs. Exit Rules",
+      "misconception": "Using ATC instead of AVC for the short-run shutdown decision",
+      "scenario": "A competitive firm has U-shaped cost curves with min AVC = €12 and min ATC = €20. Today's market price drops to P = €15 and fixed costs cannot be avoided in the short run.",
+      "question": "What is the firm's optimal short-run action versus long-run action if P stays at €15?",
+      "options": [
+        "Produce where P = MC in the short run; exit the market in the long run",
+        "Shut down immediately in the short run; remain active in the long run",
+        "Produce at efficient scale min ATC in the short run; shut down in the long run",
+        "Exit immediately in the short run to avoid paying variable and fixed costs"
+      ],
+      "answerIndex": 0,
+      "explanation": "In the short run, fixed costs are sunk; since P = €15 >= min AVC (€12), producing covers all variable costs and contributes €3/unit toward fixed costs. In the long run all costs are avoidable, and P = €15 < min ATC (€20) triggers exit.",
+      "crossCheck": "SR supply = MC above min AVC; LR supply = MC above min ATC."
+    },
+    {
+      "id": "tr-7",
+      "tag": "Monopoly & Price Discrimination",
+      "misconception": "Assuming perfect price discrimination increases deadweight loss or requires product differentiation",
+      "scenario": "A monopolist with constant MC = ATC = 30 switches from charging a single profit-maximizing price to perfect price discrimination, charging every buyer their exact willingness to pay.",
+      "question": "How do output Q, consumer surplus CS, and deadweight loss DWL change under perfect price discrimination?",
+      "options": [
+        "Output rises to the competitive level while both CS and DWL fall to zero",
+        "Output falls below the single-price level while DWL doubles",
+        "Output stays at the single-price level while CS transfers half to the firm",
+        "Output rises to the competitive level while CS doubles for low-WTP buyers"
+      ],
+      "answerIndex": 0,
+      "explanation": "In Tutorial 12 Ex. 6, single-price monopoly produces Q = 240 with profit 7,200 and positive DWL. Under perfect price discrimination, the firm sells every unit where WTP >= MC (Q = 480), capturing the entire surplus triangle as profit (14,400) so CS = 0 and DWL = 0.",
+      "crossCheck": "Note also from Tutorial 12 Ex. 5: selling differently composed a la carte packages (Vodafone) is product differentiation, not price discrimination."
+    },
+    {
+      "id": "tr-8",
+      "tag": "Cartel Deviation & Prisoner's Dilemma",
+      "misconception": "Believing cartel members stay faithful when joint profit is maximized",
+      "scenario": "Brewers Bit and Beck form a beer cartel splitting joint monopoly output (80 cans each at P = $1.20, ATC = $0.80), earning $32 profit each. Bit considers unilaterally raising output by 50% to 120 cans while Beck holds at 80.",
+      "question": "What happens to Bit's profit, Beck's profit, and total industry profit when Bit deviates to 120 cans (driving price to $1.10)?",
+      "options": [
+        "Bit's profit rises to $36, Beck's falls to $24, and industry profit drops to $60",
+        "Bit's profit falls to $24, Beck's rises to $36, and industry profit stays $64",
+        "Both Bit and Beck earn $36 each, raising industry profit to $72",
+        "Bit's profit stays $32 while Beck's profit falls to $24"
+      ],
+      "answerIndex": 0,
+      "explanation": "At Q_joint = 200 and P = $1.10, Bit earns (1.10 - 0.80)*120 = $36 (> $32 cartel profit), giving a unilateral incentive to cheat. Beck earns (1.10 - 0.80)*80 = $24, and total industry profit shrinks from $64 to $60—the classic Prisoner's Dilemma.",
+      "crossCheck": "Check margin per can: $1.10 - $0.80 = $0.30; $0.30 * (120 + 80) = $60 < $64."
+    }
+  ],
+  "anatomy": [
+    {
+      "id": "an-1",
+      "tag": "Tax Wedge Identity",
+      "title": "Consumer–Producer Price Wedge Under a Unit Tax",
+      "analogy": "Imagine a $0.50 toll booth at an ice-cream counter: every cone loses a $0.50 coin to the tax collector, leaving sellers with $2.80 net per cone.",
+      "terms": [
+        { "op": "",  "symbol": "P_C", "color": "blue",  "meaning": "Total price paid by consumers",     "value": "$3.30", "blank": true },
+        { "op": "−", "symbol": "P_P", "color": "green", "meaning": "Net price kept by producers",       "value": "$2.80", "blank": false },
+        { "op": "=", "symbol": "T",   "color": "gold",  "meaning": "Per-unit tax wedge sent to state",  "value": "$0.50", "blank": true }
+      ],
+      "distractors": ["$3.00", "$0.20", "$3.50"],
+      "resultLabel": "Soft-Ice Tax Wedge: $3.30 − $2.80 = $0.50 per cone",
+      "takeaway": "Regardless of whether buyers or sellers mail the check, the tax always locks P_C − P_P = T."
+    },
+    {
+      "id": "an-2",
+      "tag": "Midpoint Elasticity",
+      "title": "Midpoint Price Elasticity of Demand",
+      "analogy": "Instead of arguing whether a hike from €200 to €250 is +25% or −20%, the midpoint formula steps halfway between the two prices and quantities so the elasticity stays symmetric in either direction.",
+      "terms": [
+        { "op": "",  "symbol": "%ΔQ (midpoint)", "color": "red",  "meaning": "Relative quantity drop (800 to 600)", "value": "−28.57%", "blank": true },
+        { "op": "/", "symbol": "%ΔP (midpoint)", "color": "blue", "meaning": "Relative price hike (€200 to €250)",  "value": "+22.22%", "blank": false },
+        { "op": "=", "symbol": "ε_D^M",          "color": "gold", "meaning": "Tourists' elastic demand measure",    "value": "−1.29",   "blank": true }
+      ],
+      "distractors": ["−0.23", "−4.00", "+1.29"],
+      "resultLabel": "London–Berlin Tourists: −28.57% / +22.22% ≈ −1.29",
+      "takeaway": "Because |−1.29| > 1, tourists' demand is elastic—raising fares cuts airline revenue from tourists."
+    },
+    {
+      "id": "an-3",
+      "tag": "Monopoly Marginal Revenue",
+      "title": "Quantity Effect vs. Price Effect on Total Revenue",
+      "analogy": "To sell a ninth fire truck, Red-Car & Co gains one extra buyer's check—but to lure that ninth buyer, it must slash the sticker price on all eight trucks it was already selling.",
+      "terms": [
+        { "op": "",  "symbol": "ΔQ · P_new",     "color": "green", "meaning": "Quantity effect from 9th truck",       "value": "+$60k",  "blank": false },
+        { "op": "+", "symbol": "ΔP · Q_initial", "color": "red",   "meaning": "Price cut across first 8 trucks",      "value": "−$160k", "blank": true },
+        { "op": "=", "symbol": "ΔTR",            "color": "gold",  "meaning": "Net revenue change (8 to 9 trucks)",   "value": "−$100k", "blank": true }
+      ],
+      "distractors": ["+$220k", "−$20k", "+$100k"],
+      "resultLabel": "Red-Car & Co: +$60k + (−$160k) = −$100k",
+      "takeaway": "For a downward-sloping demand curve, MR < P because the negative price effect pulls marginal revenue below price."
+    },
+    {
+      "id": "an-4",
+      "tag": "Economic vs. Accounting Profit",
+      "title": "Economic Profit With Explicit and Implicit Costs",
+      "analogy": "An accountant only counts receipts leaving your cash register, whereas an economist also bills you for the rent you gave up by using your own building instead of leasing it out.",
+      "terms": [
+        { "op": "",  "symbol": "TR",       "color": "blue",  "meaning": "Total monthly revenue",            "value": "€10,000", "blank": false },
+        { "op": "−", "symbol": "Explicit", "color": "red",   "meaning": "Direct cash outlays (wages/milk)", "value": "€4,000",  "blank": false },
+        { "op": "−", "symbol": "Implicit", "color": "gold",  "meaning": "Forgone office rent & salary",     "value": "€2,500",  "blank": true },
+        { "op": "=", "symbol": "π_econ",   "color": "green", "meaning": "True economic profit",             "value": "€3,500",  "blank": true }
+      ],
+      "distractors": ["€6,000", "€1,500", "€12,500"],
+      "resultLabel": "Accounting Profit = €6,000  vs.  Economic Profit = €3,500",
+      "takeaway": "When implicit opportunity costs rise (such as higher market rent on an owned office), economic profit falls even though accounting profit does not budge."
+    },
+    {
+      "id": "an-5",
+      "tag": "Monopolistic Competition",
+      "title": "Excess Capacity Relative to Efficient Scale",
+      "analogy": "Think of a boutique coffee shop running its espresso machine below full efficiency: it stops where marginal revenue meets marginal cost, leaving idle capacity short of the lowest-cost volume.",
+      "terms": [
+        { "op": "",  "symbol": "Q_eff (min ATC)", "color": "blue",  "meaning": "Efficient scale minimizing ATC (€8.8)", "value": "4", "blank": true },
+        { "op": "−", "symbol": "Q_actual",        "color": "red",   "meaning": "Profit-maximizing integer output",      "value": "3", "blank": false },
+        { "op": "=", "symbol": "Excess Cap.",     "color": "gold",  "meaning": "Gap below minimum-cost production",     "value": "1", "blank": true }
+      ],
+      "distractors": ["7", "2", "5"],
+      "resultLabel": "Tutorial 13 Ex. 1: Excess Capacity = 4 − 3 = 1 unit",
+      "takeaway": "Unlike perfectly competitive firms that produce at min ATC in the long run, monopolistic competitors operate on the downward-sloping portion of ATC with positive excess capacity."
+    }
+  ],
+  "drills": [
+    {
+      "id": "dr-1",
+      "type": "numeric",
+      "tag": "Market Equilibrium",
+      "misconception": "Confusing demand slope with supply slope when equating Q_D = Q_S",
+      "paceSec": 45,
+      "prompt": "In the pizza market (Tutorial 5 Ex. 3a), demand is Q_D(P_C) = 20 - 2 P_C and supply is Q_S(P_P) = P_P - 1. Without any tax (P_C = P_P = P*), calculate the equilibrium price P*.",
+      "unit": "EUR",
+      "answer": "7",
+      "verifyExpr": "(20 + 1) / (2 + 1)",
+      "tolerance": 0.01,
+      "explanation": "Set Q_D = Q_S with P_C = P_P = P*: 20 - 2P* = P* - 1 gives 3P* = 21, so P* = €7 (and Q* = 6 pizzas).",
+      "crossCheck": "Plug P* = 7 back in: Q_D = 20 - 14 = 6 and Q_S = 7 - 1 = 6."
+    },
+    {
+      "id": "dr-2",
+      "type": "numeric",
+      "tag": "Tax Wedge Calculation",
+      "misconception": "Adding the full €3 tax directly to the pre-tax price instead of solving P_C = P_P + 3",
+      "paceSec": 60,
+      "prompt": "Using the same pizza market (Q_D = 20 - 2 P_C, Q_S = P_P - 1), the government levies a €3 per-pizza tax on consumers so P_C = P_P + 3. Calculate the new producer price P_P.",
+      "unit": "EUR",
+      "answer": "5",
+      "verifyExpr": "(20 - 2*3 + 1) / 3",
+      "tolerance": 0.01,
+      "explanation": "Substitute P_C = P_P + 3 into demand: 20 - 2(P_P + 3) = P_P - 1 -> 14 - 2P_P = P_P - 1 -> 3P_P = 15, so P_P = €5 (and P_C = €8, Q = 4).",
+      "crossCheck": "Check wedge and quantities: P_C - P_P = 8 - 5 = €3; Q_D(8) = 4 = Q_S(5)."
+    },
+    {
+      "id": "dr-3",
+      "type": "numeric",
+      "tag": "Tax Revenue",
+      "misconception": "Multiplying tax t by the pre-tax quantity instead of the post-tax quantity",
+      "paceSec": 60,
+      "prompt": "On Healthy-Island (Tutorial 7 Ex. 2c), burger demand is Q_D = 24 - 8 P_C and supply is perfectly elastic at P_P = €1. If a tax of t = €0.50 per burger is imposed, calculate total tax revenue R(0.50).",
+      "unit": "EUR",
+      "answer": "6",
+      "verifyExpr": "0.5 * (24 - 8 * (1 + 0.5))",
+      "tolerance": 0.01,
+      "explanation": "Because supply is flat at P_P = €1, consumers bear the full tax: P_C = 1 + 0.50 = €1.50. Post-tax quantity is Q = 24 - 8(1.50) = 12, yielding tax revenue R = 0.50 * 12 = €6.",
+      "crossCheck": "Formula check: R(t) = 16t - 8t^2 = 16(0.5) - 8(0.25) = 8 - 2 = 6."
+    },
+    {
+      "id": "dr-4",
+      "type": "numeric",
+      "tag": "Competitive Profit Maximization",
+      "misconception": "Setting ATC = P instead of MC = P to find short-run profit-maximizing output",
+      "paceSec": 60,
+      "prompt": "A competitive firm has total cost TC(Q) = 8Q^2 - 16Q + 32, so MC(Q) = 16Q - 16 (Tutorial 11 Ex. 5). If the market price is P = 64, compute the firm's profit-maximizing output Q*.",
+      "unit": "units",
+      "answer": "5",
+      "verifyExpr": "(64 + 16) / 16",
+      "tolerance": 0.01,
+      "explanation": "A price-taking competitive firm sets P = MC: 64 = 16Q* - 16 -> 16Q* = 80 -> Q* = 5.",
+      "crossCheck": "First-order condition of π(Q) = 64Q - (8Q^2 - 16Q + 32): dπ/dQ = 80 - 16Q = 0 -> Q* = 5."
+    },
+    {
+      "id": "dr-5",
+      "type": "numeric",
+      "tag": "Monopoly Deadweight Loss",
+      "misconception": "Forgetting the 0.5 triangle factor or using ATC instead of MC at Q*",
+      "paceSec": 60,
+      "prompt": "In Tutorial 12 Ex. 4, a monopolist maximizes profit at Q* = 16 and P* = 11 where MC(16) = 5, whereas the socially efficient quantity (P = MC) is Q_eff = 20. Calculate the monopoly deadweight loss (DWL).",
+      "unit": "EUR",
+      "answer": "12",
+      "verifyExpr": "0.5 * (20 - 16) * (11 - 5)",
+      "tolerance": 0.01,
+      "explanation": "DWL is the triangle between the demand curve and MC from Q* = 16 to Q_eff = 20: DWL = 0.5 * (20 - 16) * (11 - 5) = 0.5 * 4 * 6 = 12.",
+      "crossCheck": "Base = 4 units, height = 11 - 5 = 6, half of 24 = 12."
+    },
+    {
+      "id": "dr-6",
+      "type": "numeric",
+      "tag": "Cartel Deviation Profit",
+      "misconception": "Computing profit at the collusive price $1.20 after raising total market output",
+      "paceSec": 60,
+      "prompt": "In Tutorial 13 Ex. 2h, Bit breaks its cartel agreement with Beck by raising output to 120 cans while Beck keeps producing 80 cans (Q_joint = 200), lowering market price to P = $1.10. With constant MC = ATC = $0.80, compute Bit's new profit.",
+      "unit": "dollars",
+      "answer": "36",
+      "verifyExpr": "(1.1 - 0.8) * 120",
+      "tolerance": 0.01,
+      "explanation": "Bit sells 120 cans at the lower market price $1.10 while average total cost stays $0.80: π_Bit = (1.10 - 0.80) * 120 = 0.30 * 120 = $36.",
+      "crossCheck": "Verify industry profit: Beck earns (1.10 - 0.80)*80 = $24, and 36 + 24 = $60 < $64 cartel profit."
+    },
+    {
+      "id": "dr-7",
+      "type": "mcq",
+      "tag": "Marginal Utility & Price",
+      "misconception": "Stopping when MU = 0 even when the good has a positive price P > 0",
+      "paceSec": 40,
+      "prompt": "At your current consumption level Q, your marginal utility in money terms satisfies MU < P (Lecture 8). How should you adjust Q to maximize net utility?",
+      "options": [
+        "Decrease Q until marginal utility rises to equal price P",
+        "Increase Q until marginal utility falls to zero",
+        "Remain at Q as long as total utility TU remains positive",
+        "Increase Q whenever average utility exceeds price P"
+      ],
+      "answerIndex": 0,
+      "explanation": "When MU < P, the last unit costs more than the satisfaction it adds. Reducing Q raises MU (by diminishing marginal utility) until MU = P. Only when P = 0 (like free Toffifees) should you consume until MU hits zero.",
+      "crossCheck": "Recall Lecture 8 rule: increase Q if MU > P, decrease Q if MU < P, stop at MU = P."
+    },
+    {
+      "id": "dr-8",
+      "type": "mcq",
+      "tag": "Types of Goods",
+      "misconception": "Classifying non-excludable rival goods as public goods instead of common resources",
+      "paceSec": 40,
+      "prompt": "How does CH-310 Lecture 12 classify a congested non-toll road or ocean fish stocks, and why does the market fail there?",
+      "options": [
+        "Common resource (non-excludable, rival), leading to overuse",
+        "Public good (non-excludable, non-rival), leading to underprovision",
+        "Club good (excludable, non-rival), leading to artificial scarcity",
+        "Private good (excludable, rival), leading to zero deadweight loss"
+      ],
+      "answerIndex": 0,
+      "explanation": "Nobody can be blocked from entering a non-toll road or open ocean (non-excludable), yet each extra car or caught fish reduces availability/quality for others (rival). Ignoring this external cost causes the Tragedy of the Commons.",
+      "crossCheck": "Check the 2x2 matrix: Rival=Yes & Excludable=No -> Common Resource."
+    },
+    {
+      "id": "dr-9",
+      "type": "wordbank",
+      "tag": "Constant Expenditure Share",
+      "misconception": "Assuming the price elasticity changes when the constant budget share shifts from 1/3 to 1/4",
+      "paceSec": 40,
+      "prompt": "In Tutorial 4 Ex. 3, Tom commits to always spending a fixed fraction (one-fourth) of his income on clothing, so his demand is Q_D = I/(4P) and his price elasticity of demand equals [___].",
+      "answer": "-1",
+      "distractors": ["-0.25", "0", "+1"],
+      "explanation": "With fixed spending P * Q_D = I/4, any 1% rise in price P forces an exact 1% drop in quantity Q_D to hold expenditure constant, so both point and midpoint price elasticity equal -1 regardless of whether the share is 1/3 or 1/4.",
+      "crossCheck": "Point elasticity check: (∂Q/∂P)*(P/Q) = (-I/(4P^2)) * (P / (I/(4P))) = -1."
+    },
+    {
+      "id": "dr-10",
+      "type": "wordbank",
+      "tag": "Cost Curve Geometry",
+      "misconception": "Thinking MC crosses ATC at its downward-sloping portion instead of its bottom",
+      "paceSec": 40,
+      "prompt": "Because ATC falls whenever MC < ATC and rises whenever MC > ATC (Lecture 13), the marginal cost curve always intersects ATC at the [___], which defines the firm's efficient scale.",
+      "answer": "minimum of ATC",
+      "distractors": ["minimum of AFC", "maximum of MC", "zero-profit intercept"],
+      "explanation": "Mathematically, setting ∂(TC(Q)/Q)/∂Q = 0 yields MC(Q) = TC(Q)/Q = ATC(Q). Thus MC crosses both AVC and ATC strictly at their respective U-shaped minimums.",
+      "crossCheck": "Verify product rule derivation in Lecture 13 Slide 21: ∂ATC/∂Q = (1/Q)(MC - ATC) = 0."
+    }
+  ],
+  "reference": [
+    {
+      "id": "ref-1",
+      "title": "CH-310 Market Structures Matrix (Lectures 14–17 & Tutorial 12)",
+      "headers": ["Market Structure", "Profit-Max Rule", "Price vs. MC", "Long-Run Profit", "Welfare & Key Feature"],
+      "rows": [
+        ["Perfect Competition", "P = MR = MC", "P = MC", "Zero (P = min ATC)", "Efficient; produces at efficient scale"],
+        ["Monopoly", "MR = MC (P on D)", "P > MC", "Positive (barriers)", "DWL > 0 unless perfect price discrimination"],
+        ["Monopolistic Competition", "MR = MC (P on D)", "P > MC", "Zero (P = ATC > min ATC)", "Positive excess capacity (Q < Q_eff)"],
+        ["Oligopoly (Duopoly)", "Cartel MR = MC vs. Nash", "P > MC (unless Bertrand)", "Positive, below monopoly", "Incentive to cheat (Prisoner's Dilemma)"]
+      ]
+    },
+    {
+      "id": "ref-2",
+      "title": "Four Types of Goods & Market Failures (Lecture 12)",
+      "headers": ["Category", "Excludable?", "Rival?", "CH-310 Examples", "Core Economic Problem"],
+      "rows": [
+        ["Private Goods", "Yes", "Yes", "Ice cream, pizza, congested toll road", "Allocated efficiently by market prices"],
+        ["Club Goods", "Yes", "No", "Spotify, Netflix, uncongested toll road", "Artificially scarce (P > MC = 0)"],
+        ["Common Resources", "No", "Yes", "Ocean fish, clean air, congested free road", "Tragedy of the Commons (overuse)"],
+        ["Public Goods", "No", "No", "National defense, tornado siren", "Free-rider problem (underprovision)"]
+      ]
+    },
+    {
+      "id": "ref-3",
+      "title": "Wedges, Trade & Externalities Summary (Lectures 6, 9, 10, 11)",
+      "headers": ["Intervention / Regime", "Price / Curve Shift", "Quantity vs. Benchmark", "Total Surplus Impact"],
+      "rows": [
+        ["Unit Tax (no ext.)", "P_C = P_P + T", "Q* falls below Q_1*", "Falls by DWL triangle; inelastic side bears more"],
+        ["Unit Subsidy (no ext.)", "P_C = P_P - S", "Q* rises above Q_1*", "Falls by DWL (-D) as S*Q_2* > ΔCS + ΔPS"],
+        ["Free Trade (P_W < P_D)", "Domestic P drops to P_W", "Imports = Q_D - Q_S", "Rises (+D); consumers win, producers lose"],
+        ["Tariff vs. Free Quota", "P rises to P_W + T", "Imports shrink", "Tariff loses -(D+F); free quota loses -(D+E/E'+F)"],
+        ["Corrective Tax / Subsidy", "Pigouvian T = Ext. Cost", "Moves Q_Market* to Q_Opt*", "Rises (eliminates externality DWL)"]
+      ]
+    },
+    {
+      "id": "ref-4",
+      "title": "Cost Curves, Profit & Shutdown Rules (Lectures 13–14)",
+      "headers": ["Concept", "CH-310 Formula", "Decision / Geometry Rule"],
+      "rows": [
+        ["Economic vs. Accounting Profit", "π_econ = TR - (Explicit + Implicit)", "π_econ <= π_acct; implicit costs guide economic choice"],
+        ["Average Cost Identity", "ATC = TC/Q = AFC + AVC", "AFC = FC/Q strictly falls; ATC & AVC are U-shaped"],
+        ["Marginal Cost Crossing", "MC = ∂TC/∂Q = ∂VC/∂Q", "MC crosses both AVC and ATC at their minimums"],
+        ["Short-Run Shutdown", "Shut down if P < min AVC", "Fixed costs are sunk in SR; SR supply = MC above min AVC"],
+        ["Long-Run Exit / Entry", "Exit if P < min ATC", "Entry/exit drives LR profit to 0 at P = min ATC"]
+      ]
+    }
+  ]
+}

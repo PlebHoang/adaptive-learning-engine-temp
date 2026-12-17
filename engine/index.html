@@ -1,0 +1,1107 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Adaptive Learning Engine — Mastery &amp; Wildcard Kit</title>
+<style>
+  :root {
+    color-scheme: dark;
+    --bg: #0b0e14;
+    --surface: #111622;
+    --surface-2: #171f30;
+    --surface-3: #1e2940;
+    --border: #26324a;
+    --border-strong: #3c4f73;
+    --ink: #f0f3f8;
+    --ink-soft: #c2cde0;
+    --muted: #98a7c2;
+    --blue: #58c4dd;
+    --red: #fc6255;
+    --green: #83c167;
+    --gold: #f0d05a;
+    --accent: #58c4dd;
+    --radius: 10px;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-serif: Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "Cascadia Mono", "JetBrains Mono", Consolas, monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg); color: var(--ink);
+    font-family: var(--font-sans); line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+    overflow-x: clip;
+  }
+
+  .app-shell {
+    max-width: 980px; margin: 0 auto;
+    padding: 16px 16px 48px;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+  }
+  .app-shell > * { min-width: 0; }
+
+  .topbar {
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+    gap: 10px; padding-bottom: 12px; border-bottom: 1px solid var(--border);
+  }
+  .brand { min-width: 0; }
+  .brand h1 {
+    margin: 0; font-size: clamp(1.06rem, 2.5vw, 1.32rem);
+    font-weight: 700; color: var(--ink); letter-spacing: -0.01em;
+  }
+  .brand p { margin: 2px 0 0; font-size: 0.85rem; color: var(--muted); }
+  .top-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .stat-pill {
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 600;
+    padding: 5px 10px; border-radius: 999px;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--gold);
+    white-space: nowrap;
+  }
+
+  button {
+    font-family: inherit; font-size: 0.9rem; cursor: pointer;
+    border-radius: 8px; border: 1px solid var(--border-strong);
+    background: var(--surface-2); color: var(--ink);
+    padding: 8px 13px; transition: background 0.14s ease, border-color 0.14s ease;
+  }
+  button:hover:not(:disabled) { background: var(--surface-3); border-color: var(--blue); }
+  button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+  button:disabled { opacity: 0.5; cursor: not-allowed; }
+  .btn-primary {
+    background: rgba(88, 196, 221, 0.16); border-color: var(--blue); color: var(--blue); font-weight: 600;
+  }
+  .btn-primary:hover:not(:disabled) { background: rgba(88, 196, 221, 0.28); }
+  .btn-gold {
+    background: rgba(240, 208, 90, 0.15); border-color: var(--gold); color: var(--gold); font-weight: 600;
+  }
+  .btn-gold:hover:not(:disabled) { background: rgba(240, 208, 90, 0.26); }
+  .btn-ghost { background: transparent; border-color: var(--border); color: var(--ink-soft); }
+  .btn-sm { padding: 5px 10px; font-size: 0.8rem; }
+
+  .tablist {
+    display: flex; align-items: stretch;
+    border-bottom: 1px solid var(--border); background: var(--surface);
+    border-radius: var(--radius) var(--radius) 0 0; overflow: hidden;
+  }
+  [role="tab"] {
+    position: relative; flex: 1 1 auto; border: 0; border-radius: 0; background: transparent;
+    color: var(--muted); padding: 11px 6px; font-weight: 600; font-size: 0.87rem;
+    text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  [role="tab"]:hover { background: rgba(255, 255, 255, 0.03); color: var(--ink); }
+  [role="tab"][aria-selected="true"] { color: var(--accent); }
+  [role="tab"][aria-selected="true"]::after {
+    content: ""; position: absolute; inset: auto 0 0;
+    border-block-end: 3px solid var(--accent);
+  }
+
+  .panels-stack { display: grid; grid-template-columns: minmax(0, 1fr); }
+  [role="tabpanel"] { grid-area: 1 / 1; min-width: 0; position: relative; z-index: 1; }
+  [role="tabpanel"][hidden] { pointer-events: none; z-index: 0; }
+  .panel-inner {
+    background: var(--surface); border: 1px solid var(--border); border-top: 0;
+    border-radius: 0 0 var(--radius) var(--radius);
+    padding: clamp(14px, 3vw, 22px);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px;
+  }
+  .panel-inner > * { min-width: 0; }
+
+  .meta-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+  .tag-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 0.76rem; font-weight: 700;
+    padding: 3px 9px; border-radius: 6px;
+    background: rgba(88, 196, 221, 0.14); border: 1px solid rgba(88, 196, 221, 0.4); color: var(--blue);
+  }
+  .counter { font-family: var(--font-mono); font-size: 0.8rem; color: var(--muted); }
+  .prog-track { width: 100%; height: 5px; background: var(--surface-2); border-radius: 99px; overflow: hidden; }
+  .prog-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--gold)); width: 0%; transition: width 0.25s ease; }
+
+  .card {
+    background: var(--surface-2); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: clamp(14px, 2.5vw, 20px);
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px;
+  }
+  .card > * { min-width: 0; }
+  .scenario {
+    font-size: 0.97rem; color: var(--ink); line-height: 1.55;
+    padding: 12px 14px; border-left: 3px solid var(--gold);
+    background: rgba(240, 208, 90, 0.06); border-radius: 0 8px 8px 0;
+  }
+  .prompt-title { margin: 0; font-size: 1.05rem; font-weight: 700; color: var(--ink); }
+
+  .opt-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 9px; }
+  .opt-btn {
+    text-align: left; padding: 11px 14px; line-height: 1.4;
+    background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink);
+    display: flex; align-items: flex-start; gap: 10px;
+  }
+  .opt-key {
+    flex: none; width: 24px; height: 24px; border-radius: 6px;
+    display: inline-flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 0.78rem; font-weight: 700;
+    background: var(--surface-2); border: 1px solid var(--border); color: var(--muted);
+  }
+  .opt-btn.selected { border-color: var(--blue); background: rgba(88, 196, 221, 0.12); }
+  .opt-btn.correct { border-color: var(--green); background: rgba(131, 193, 103, 0.16); color: #e8f8e1; }
+  .opt-btn.wrong { border-color: var(--red); background: rgba(252, 98, 85, 0.16); color: #ffe4e1; }
+
+  .anatomy-strip {
+    display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: center;
+    gap: 12px 6px; padding: 14px 8px;
+    background: #0d121d; border: 1px solid var(--border); border-radius: var(--radius);
+  }
+  .anat-unit {
+    display: flex; align-items: flex-start; gap: 4px;
+    flex: 1 1 124px; max-width: 192px; min-width: 112px;
+  }
+  .anat-op {
+    flex: none; font-family: var(--font-serif); font-size: 1.5rem; font-weight: 700;
+    color: var(--ink); padding: 6px 2px 0; user-select: none;
+  }
+  .anat-term {
+    display: flex; flex-direction: column; align-items: center;
+    flex: 1 1 0; min-width: 0; text-align: center;
+  }
+  .anat-sym { font-family: var(--font-serif); font-size: 1.48rem; font-weight: 700; line-height: 1.2; }
+  .anat-brace { width: 100%; height: 18px; display: block; margin: 2px 0 4px; }
+  .anat-meaning { font-size: 0.76rem; color: var(--ink-soft); line-height: 1.28; min-height: 2.5em; }
+  .anat-val {
+    margin-top: 6px; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+    padding: 4px 10px; border-radius: 6px; border: 1.4px solid currentColor;
+    background: rgba(255, 255, 255, 0.05); min-width: 78px;
+  }
+  .anat-slot {
+    margin-top: 6px; font-family: var(--font-mono); font-size: 0.85rem; font-weight: 700;
+    padding: 5px 10px; border-radius: 6px; min-width: 86px;
+    border: 2px dashed var(--border-strong); background: var(--surface); color: var(--muted);
+  }
+  .anat-slot.active-slot {
+    border-style: solid; border-color: var(--gold); background: rgba(240, 208, 90, 0.14); color: var(--gold);
+  }
+  .anat-slot.filled { border-style: solid; border-color: var(--blue); color: var(--ink); background: rgba(88, 196, 221, 0.14); }
+  .anat-slot.correct { border-style: solid; border-color: var(--green); color: var(--green); background: rgba(131, 193, 103, 0.16); }
+  .anat-slot.wrong { border-style: solid; border-color: var(--red); color: var(--red); background: rgba(252, 98, 85, 0.16); }
+
+  .c-blue { color: var(--blue); }
+  .c-red { color: var(--red); }
+  .c-green { color: var(--green); }
+  .c-gold { color: var(--gold); }
+  .c-white { color: var(--ink); }
+
+  .bank-wrap { display: flex; flex-wrap: wrap; gap: 8px; }
+  .bank-tile {
+    font-family: var(--font-mono); font-size: 0.86rem; font-weight: 600;
+    padding: 7px 12px; border-radius: 7px;
+    background: var(--surface); border: 1px solid var(--border-strong); color: var(--ink);
+  }
+  .bank-tile.chosen { border-color: var(--blue); background: rgba(88, 196, 221, 0.18); color: var(--blue); }
+
+  .input-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .num-input {
+    width: 170px; max-width: 100%; padding: 9px 12px; border-radius: 8px;
+    font-family: var(--font-mono); font-size: 1rem; font-weight: 700;
+    background: var(--bg); color: var(--ink); border: 2px solid var(--border-strong);
+  }
+  .num-input:focus { outline: none; border-color: var(--gold); background: rgba(240, 208, 90, 0.08); }
+  .char-bar { display: inline-flex; gap: 6px; }
+  .char-btn { padding: 6px 10px; font-family: var(--font-mono); font-weight: 700; font-size: 0.86rem; }
+  .unit-lbl { font-size: 0.86rem; color: var(--muted); }
+
+  .feedback {
+    padding: 12px 14px; border-radius: 8px; border: 1px solid var(--border);
+    background: var(--surface); display: grid; gap: 8px; font-size: 0.92rem;
+  }
+  .feedback.ok { border-color: var(--green); background: rgba(131, 193, 103, 0.1); }
+  .feedback.bad { border-color: var(--red); background: rgba(252, 98, 85, 0.1); }
+  .crosscheck {
+    font-family: var(--font-mono); font-size: 0.8rem; color: var(--gold);
+    padding-top: 6px; border-top: 1px dashed var(--border-strong);
+  }
+  .friction-box { display: grid; gap: 6px; padding-top: 8px; border-top: 1px solid rgba(252, 98, 85, 0.35); }
+  .friction-input {
+    width: 100%; padding: 8px 10px; border-radius: 7px; font-size: 0.88rem;
+    background: var(--bg); color: var(--ink); border: 1.5px solid var(--red);
+  }
+  .friction-input:focus { outline: none; border-color: var(--gold); }
+
+  .action-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .pace-pill {
+    font-family: var(--font-mono); font-size: 0.8rem; color: var(--blue);
+    padding: 4px 9px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border);
+  }
+  .pace-pill.over { color: var(--red); border-color: var(--red); }
+
+  .table-wrapper {
+    overflow: auto; max-inline-size: 100%;
+    border: 1px solid var(--border); border-radius: 8px;
+    background: var(--surface-2); container-type: inline-size;
+  }
+  .ref-table { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 0.86rem; }
+  .ref-table caption {
+    text-align: left; padding: 10px 12px; font-weight: 700; font-size: 0.94rem;
+    color: var(--gold); background: var(--surface-3); border-bottom: 1px solid var(--border);
+  }
+  .ref-table thead { position: sticky; inset-block-start: 0; z-index: 1; }
+  .ref-table th {
+    text-align: left; padding: 8px 11px; background: #141c2c; color: var(--blue);
+    border-bottom: 1px solid var(--border-strong); font-weight: 700;
+  }
+  .ref-table td, .ref-table tbody th {
+    padding: 8px 11px; border-bottom: 1px solid var(--border); color: var(--ink-soft); vertical-align: top;
+  }
+  .ref-table tbody th { color: var(--ink); font-weight: 600; background: var(--surface-2); }
+  @container (width < 520px) {
+    .ref-table, .ref-table caption, .ref-table thead, .ref-table tbody, .ref-table tr, .ref-table th, .ref-table td {
+      display: block; width: 100%;
+    }
+    .ref-table thead { display: none; }
+    .ref-table tr { width: auto; margin: 8px; border: 1px solid var(--border-strong); border-radius: 7px; overflow: hidden; }
+    .ref-table tbody th { background: var(--surface-3); color: var(--gold); }
+    .ref-table td::before { content: attr(data-label) ": "; font-weight: 700; color: var(--blue); }
+  }
+
+  .video-links { display: flex; flex-wrap: wrap; gap: 8px; }
+  .video-link {
+    display: inline-flex; align-items: center; gap: 6px; text-decoration: none;
+    font-size: 0.84rem; font-weight: 600; padding: 7px 11px; border-radius: 7px;
+    background: var(--surface-2); border: 1px solid var(--border-strong); color: var(--blue);
+  }
+  .video-link:hover { border-color: var(--gold); color: var(--gold); }
+
+  dialog {
+    background: var(--surface); color: var(--ink);
+    border: 1.5px solid var(--border-strong); border-radius: 12px;
+    padding: 0; width: min(560px, calc(100vw - 28px)); max-height: 88vh; overflow: auto;
+  }
+  dialog::backdrop { background: rgba(4, 7, 12, 0.72); backdrop-filter: blur(3px); }
+  .dlg-body { padding: 18px 20px; display: grid; gap: 12px; }
+  .dlg-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .dlg-head h2 { margin: 0; font-size: 1.08rem; color: var(--gold); }
+  #profileFileInput::file-selector-button {
+    background: var(--surface-2); color: var(--ink);
+    border: 1px solid var(--border-strong); border-radius: 6px;
+    padding: 6px 11px; margin-right: 10px;
+    font-family: inherit; font-size: 0.82rem; font-weight: 600; cursor: pointer;
+  }
+  #profileFileInput::file-selector-button:hover { background: var(--surface-3); border-color: var(--blue); }
+  .dlg-textarea {
+    width: 100%; min-height: 150px; padding: 10px; border-radius: 8px;
+    font-family: var(--font-mono); font-size: 0.8rem;
+    background: var(--bg); color: var(--ink); border: 1px solid var(--border-strong);
+  }
+  .dlg-error {
+    padding: 9px 11px; border-radius: 7px; font-size: 0.82rem; font-family: var(--font-mono);
+    background: rgba(252, 98, 85, 0.14); border: 1px solid var(--red); color: #ffd4d0;
+    white-space: pre-wrap;
+  }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <header class="topbar">
+    <div class="brand">
+      <h1 id="courseTitle">Adaptive Learning Engine</h1>
+      <p id="focusSummary">Loading profile…</p>
+    </div>
+    <div class="top-actions">
+      <span class="stat-pill" id="masteryStat">0 / 0 Mastered</span>
+      <button type="button" class="btn-gold btn-sm" id="openProfileBtn">Load Profile</button>
+    </div>
+  </header>
+
+  <div>
+    <div class="tablist" role="tablist" focusgroup="tablist nomemory" aria-label="Study modes" id="tablist">
+      <button type="button" role="tab" id="tab-triage" aria-selected="true" focusgroupstart data-panel="panel-triage">Triage</button>
+      <button type="button" role="tab" id="tab-anatomy" aria-selected="false" data-panel="panel-anatomy">Anatomy</button>
+      <button type="button" role="tab" id="tab-drill" aria-selected="false" data-panel="panel-drill">Drill</button>
+      <button type="button" role="tab" id="tab-reference" aria-selected="false" data-panel="panel-reference">Reference</button>
+    </div>
+
+    <div class="panels-stack">
+      <section role="tabpanel" id="panel-triage" aria-labelledby="tab-triage" tabindex="0">
+        <div class="panel-inner" id="triageRoot"></div>
+      </section>
+      <section role="tabpanel" id="panel-anatomy" aria-labelledby="tab-anatomy" hidden="until-found">
+        <div class="panel-inner" id="anatomyRoot"></div>
+      </section>
+      <section role="tabpanel" id="panel-drill" aria-labelledby="tab-drill" hidden="until-found">
+        <div class="panel-inner" id="drillRoot"></div>
+      </section>
+      <section role="tabpanel" id="panel-reference" aria-labelledby="tab-reference" hidden="until-found">
+        <div class="panel-inner" id="refRoot"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<dialog id="profileDialog" closedby="any" aria-labelledby="dialogTitle">
+  <div class="dlg-body">
+    <div class="dlg-head">
+      <h2 id="dialogTitle">Load Learner Profile (JSON)</h2>
+      <button type="button" class="btn-ghost btn-sm" id="closeProfileBtn" aria-label="Close dialog">Close</button>
+    </div>
+    <p style="margin:0;font-size:0.86rem;color:var(--ink-soft)">
+      Hot-reload any profile generated via <code>interview/PROBER-PROMPT.md</code>. Invalid JSON is rejected before mutating state.
+    </p>
+    <input type="file" id="profileFileInput" accept="application/json,.json" style="font-size:0.85rem;color:var(--ink-soft)">
+    <textarea id="profileJsonInput" class="dlg-textarea" placeholder='Paste valid schemaVersion "1.0" JSON here…'></textarea>
+    <div id="profileError" class="dlg-error" hidden></div>
+    <div class="action-bar">
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn-ghost btn-sm" id="resetDefaultBtn">Reset Embedded</button>
+        <button type="button" class="btn-ghost btn-sm" id="exportTraceBtn">Copy Error Trace</button>
+      </div>
+      <button type="button" class="btn-primary" id="applyProfileBtn">Validate &amp; Hot-Reload</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Embedded minimal starter payload; hot-reload any domain JSON via Load Profile -->
+<script id="learner-profile" type="application/json">
+{
+  "schemaVersion": "1.0",
+  "profileId": "starter-universal-v1",
+  "learnerName": "Learner",
+  "domain": "General Quantitative Problem Solving",
+  "courseTitle": "Adaptive Learning Engine — Starter Demo",
+  "focusSummary": "Load any subject profile JSON (Operations Research, Microeconomics, Physics, CS) without editing HTML.",
+  "modeLabels": ["Triage", "Anatomy", "Drill", "Reference"],
+  "mediaLinks": [],
+  "triage": [
+    {
+      "id": "demo-tr-1",
+      "tag": "Constraint Sign Flip",
+      "misconception": "Ignoring objective direction when tightening a bound",
+      "scenario": "A minimization model tightens an active upper-bound constraint (<=) while remaining inside the allowable range.",
+      "question": "How does the optimal objective value respond?",
+      "options": [
+        "Minimum cost increases or stays unchanged",
+        "Minimum cost decreases proportionally",
+        "Optimal basis becomes unbounded immediately"
+      ],
+      "answerIndex": 0,
+      "explanation": "Tightening any constraint shrinks the feasible set, which can never improve (lower) the optimal value of a minimization problem.",
+      "crossCheck": "Universal invariant: shrinking a feasible set never improves an optimum."
+    }
+  ],
+  "anatomy": [
+    {
+      "id": "demo-an-1",
+      "tag": "Conservation Law",
+      "title": "Universal Stock–Flow Balance Identity",
+      "analogy": "Think of a water tank: what you start with plus inflows minus outflows equals what remains at the end of the period.",
+      "terms": [
+        { "op": "",  "symbol": "S₀",   "color": "blue",  "meaning": "Starting stock",  "value": "40",  "blank": false },
+        { "op": "+", "symbol": "In",   "color": "green", "meaning": "Period inflows",  "value": "+25", "blank": true  },
+        { "op": "−", "symbol": "Out",  "color": "red",   "meaning": "Period outflows", "value": "-15", "blank": false },
+        { "op": "=", "symbol": "S₁",   "color": "gold",  "meaning": "Ending stock",    "value": "50",  "blank": true  }
+      ],
+      "distractors": ["+10", "30", "80"],
+      "resultLabel": "40 + 25 − 15 = 50 (exact conservation)",
+      "takeaway": "Every multi-period inventory, cash-flow, or energy balance obeys this single identity."
+    }
+  ],
+  "drills": [
+    {
+      "id": "demo-dr-1",
+      "type": "numeric",
+      "tag": "Triangle Area Check",
+      "misconception": "Omitting the 1/2 factor on triangular welfare loss",
+      "paceSec": 45,
+      "prompt": "Compute the area of a right triangle with base 20 and height 40.",
+      "unit": "sq units",
+      "answer": "400",
+      "verifyExpr": "0.5 * 20 * 40",
+      "tolerance": 0.01,
+      "explanation": "Area = (1/2) * base * height = 0.5 * 20 * 40 = 400.",
+      "crossCheck": "Always verify half of the bounding rectangle (800 / 2 = 400)."
+    }
+  ],
+  "reference": [
+    {
+      "id": "demo-ref-1",
+      "title": "Universal Verification Reflexes",
+      "headers": ["Check", "What It Catches"],
+      "rows": [
+        ["Sign & direction sanity", "Tighter constraints never improve an optimum"],
+        ["Dimensional / unit check", "Mismatch between rates, totals, and marginal values"],
+        ["Boundary / terminal test", "Edge cases where general formulas collapse to base rules"]
+      ]
+    }
+  ]
+}
+</script>
+
+<script>
+(() => {
+  "use strict";
+
+  const ALLOWED_COLORS = new Set(["blue", "red", "green", "gold", "white"]);
+  const SPOILERS = ["∅", "(answer:", "[hint:"];
+
+  function hasSpoiler(s) {
+    const low = String(s || "").toLowerCase();
+    return SPOILERS.some(p => low.includes(p));
+  }
+
+  function validateProfile(obj) {
+    const errs = [];
+    if (!obj || typeof obj !== "object" || Array.isArray(obj)) return ["Root must be a JSON object."];
+    if (obj.schemaVersion !== "1.0") errs.push("schemaVersion must be '1.0'.");
+    for (const k of ["profileId", "learnerName", "domain", "courseTitle", "focusSummary"]) {
+      if (typeof obj[k] !== "string" || !obj[k].trim()) errs.push(`Missing non-empty string '${k}'.`);
+    }
+    if (obj.modeLabels !== undefined) {
+      if (!Array.isArray(obj.modeLabels) || obj.modeLabels.length !== 4 || obj.modeLabels.some(x => typeof x !== "string" || !x.trim())) {
+        errs.push("modeLabels must be an array of 4 non-empty strings.");
+      }
+    }
+    const ids = new Set();
+    const regId = (it, ctx) => {
+      if (typeof it.id !== "string" || !it.id.trim()) errs.push(`${ctx}.id missing.`);
+      else if (ids.has(it.id)) errs.push(`Duplicate id '${it.id}'.`);
+      else ids.add(it.id);
+    };
+
+    if (!Array.isArray(obj.triage) || obj.triage.length < 1) errs.push("triage must be a non-empty array.");
+    else obj.triage.forEach((it, i) => {
+      const ctx = `triage[${i}]`;
+      if (!it || typeof it !== "object") { errs.push(`${ctx} must be an object.`); return; }
+      regId(it, ctx);
+      for (const k of ["tag", "scenario", "question", "explanation", "crossCheck"]) {
+        if (typeof it[k] !== "string" || !it[k].trim()) errs.push(`${ctx}.${k} required.`);
+      }
+      if (hasSpoiler(it.scenario) || hasSpoiler(it.question)) errs.push(`${ctx} contains spoiler text.`);
+      if (!Array.isArray(it.options) || it.options.length < 3) errs.push(`${ctx}.options needs >= 3 entries.`);
+      else if (!Number.isInteger(it.answerIndex) || it.answerIndex < 0 || it.answerIndex >= it.options.length) {
+        errs.push(`${ctx}.answerIndex out of range.`);
+      }
+    });
+
+    if (!Array.isArray(obj.anatomy) || obj.anatomy.length < 1) errs.push("anatomy must be a non-empty array.");
+    else obj.anatomy.forEach((it, i) => {
+      const ctx = `anatomy[${i}]`;
+      if (!it || typeof it !== "object") { errs.push(`${ctx} must be an object.`); return; }
+      regId(it, ctx);
+      for (const k of ["tag", "title", "analogy", "resultLabel", "takeaway"]) {
+        if (typeof it[k] !== "string" || !it[k].trim()) errs.push(`${ctx}.${k} required.`);
+      }
+      if (!Array.isArray(it.terms) || it.terms.length < 2) errs.push(`${ctx}.terms needs >= 2 items.`);
+      else {
+        let blanks = 0;
+        it.terms.forEach((t, j) => {
+          if (!ALLOWED_COLORS.has(t.color)) errs.push(`${ctx}.terms[${j}].color invalid.`);
+          if (t.blank === true) blanks++;
+        });
+        if (blanks < 1) errs.push(`${ctx}.terms needs >= 1 blank=true term.`);
+      }
+      if (!Array.isArray(it.distractors) || it.distractors.length < 2) errs.push(`${ctx}.distractors needs >= 2 items.`);
+    });
+
+    if (!Array.isArray(obj.drills) || obj.drills.length < 1) errs.push("drills must be a non-empty array.");
+    else obj.drills.forEach((it, i) => {
+      const ctx = `drills[${i}]`;
+      if (!it || typeof it !== "object") { errs.push(`${ctx} must be an object.`); return; }
+      regId(it, ctx);
+      if (!["numeric", "mcq", "wordbank"].includes(it.type)) errs.push(`${ctx}.type invalid.`);
+      if (typeof it.prompt !== "string" || !it.prompt.trim() || hasSpoiler(it.prompt)) errs.push(`${ctx}.prompt invalid.`);
+      if (it.type === "numeric" && !Number.isFinite(Number(it.answer))) errs.push(`${ctx}.answer must be numeric.`);
+      if (it.type === "mcq" && (!Array.isArray(it.options) || it.options.length < 3 || !Number.isInteger(it.answerIndex) || it.answerIndex < 0 || it.answerIndex >= it.options.length)) {
+        errs.push(`${ctx} invalid mcq options/answerIndex.`);
+      }
+      if (it.type === "wordbank" && (!Array.isArray(it.distractors) || it.distractors.length < 2)) {
+        errs.push(`${ctx}.distractors needs >= 2 items.`);
+      }
+    });
+
+    if (!Array.isArray(obj.reference) || obj.reference.length < 1) errs.push("reference must be a non-empty array.");
+    return errs;
+  }
+
+  function seededShuffle(arr, seedStr) {
+    const copy = arr.slice();
+    let h = 2166136261;
+    for (let i = 0; i < seedStr.length; i++) { h ^= seedStr.charCodeAt(i); h = Math.imul(h, 16777619); }
+    for (let i = copy.length - 1; i > 0; i--) {
+      h ^= h << 13; h ^= h >>> 17; h ^= h << 5;
+      const j = (h >>> 0) % (i + 1);
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function esc(str) {
+    return String(str).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function fmtMath(str) {
+    return esc(str)
+      .replace(/([A-Za-zεΔπ])_([A-Za-z0-9]+)/g, "$1<sub>$2</sub>")
+      .replace(/\^(-?[A-Za-z0-9]+)/g, "<sup>$1</sup>");
+  }
+
+  const embeddedProfile = JSON.parse(document.getElementById("learner-profile").textContent);
+  let profile = embeddedProfile;
+  let state = {};
+  let timerId = null;
+
+  function storageKey(pid) { return `learning_engine_v1::${pid}`; }
+
+  function loadProgress(pid) {
+    try {
+      const raw = localStorage.getItem(storageKey(pid));
+      if (raw) return JSON.parse(raw);
+    } catch (_) {}
+    return { mastered: {}, misses: [] };
+  }
+
+  function saveProgress() {
+    try { localStorage.setItem(storageKey(profile.profileId), JSON.stringify(state.progress)); } catch (_) {}
+  }
+
+  function initProfile(newProf) {
+    profile = newProf;
+    const progress = loadProgress(profile.profileId);
+    if (!Array.isArray(progress.misses)) progress.misses = [];
+    state = {
+      progress,
+      triageIdx: 0, triageSubmitted: false, triageChosen: null, triageReflected: false,
+      anatomyIdx: 0, anatomySlots: {}, anatomyActiveSlot: null, anatomyChecked: false,
+      drillQueue: profile.drills.map((_, i) => i), drillPos: 0,
+      drillSubmitted: false, drillChoice: null, drillReflected: false, drillElapsed: 0, paceOn: true,
+    };
+    document.title = profile.courseTitle;
+    document.getElementById("courseTitle").textContent = profile.courseTitle;
+    document.getElementById("focusSummary").textContent = `${profile.learnerName} · ${profile.domain} · ${profile.focusSummary}`;
+    const labels = profile.modeLabels || ["Triage", "Anatomy", "Drill", "Reference"];
+    ["tab-triage", "tab-anatomy", "tab-drill", "tab-reference"].forEach((tid, i) => {
+      document.getElementById(tid).textContent = labels[i];
+    });
+    updateMasteryPill();
+    renderTriage();
+    renderAnatomy();
+    renderDrill();
+    renderReference();
+  }
+
+  function updateMasteryPill() {
+    const total = profile.triage.length + profile.anatomy.length + profile.drills.length;
+    const done = Object.keys(state.progress.mastered || {}).length;
+    document.getElementById("masteryStat").textContent = `${done} / ${total} Mastered`;
+  }
+
+  function recordOutcome(id, tag, misconception, ok) {
+    if (ok) {
+      state.progress.mastered[id] = true;
+    } else {
+      state.progress.misses.push({ id, tag, misconception: misconception || "", ts: new Date().toISOString() });
+    }
+    saveProgress();
+    updateMasteryPill();
+  }
+
+  function renderTriage() {
+    const root = document.getElementById("triageRoot");
+    const items = profile.triage;
+    const idx = state.triageIdx % items.length;
+    const item = items[idx];
+    const opts = seededShuffle(item.options.map((text, origIdx) => ({ text, origIdx })), item.id);
+    const pct = Math.round(((idx + (state.triageSubmitted ? 1 : 0)) / items.length) * 100);
+    const isCorrect = state.triageSubmitted && state.triageChosen === item.answerIndex;
+    const needReflect = state.triageSubmitted && !isCorrect && !state.triageReflected;
+
+    root.innerHTML = `
+      <div class="meta-row">
+        <span class="tag-badge">${esc(item.tag)}</span>
+        <span class="counter">Case ${idx + 1} / ${items.length}</span>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="card">
+        <div class="scenario">${esc(item.scenario)}</div>
+        <h2 class="prompt-title">${esc(item.question)}</h2>
+        <div class="opt-list" role="group" aria-label="Method options">
+          ${opts.map((o, k) => {
+            let cls = "opt-btn";
+            if (state.triageSubmitted) {
+              if (o.origIdx === item.answerIndex) cls += " correct";
+              else if (o.origIdx === state.triageChosen) cls += " wrong";
+            } else if (o.origIdx === state.triageChosen) cls += " selected";
+            return `<button type="button" class="${cls}" data-orig="${o.origIdx}" ${state.triageSubmitted ? "disabled" : ""}>
+              <span class="opt-key">${String.fromCharCode(65 + k)}</span>
+              <span>${esc(o.text)}</span>
+            </button>`;
+          }).join("")}
+        </div>
+        ${state.triageSubmitted ? `
+          <div class="feedback ${isCorrect ? "ok" : "bad"}">
+            <div><strong>${isCorrect ? "Locked in." : "Trap triggered."}</strong> ${esc(item.explanation)}</div>
+            <div class="crosscheck">30-sec check: ${esc(item.crossCheck)}</div>
+            ${needReflect ? `
+              <div class="friction-box">
+                <label for="triageReflect" style="font-size:0.82rem;color:#ffd4d0;font-weight:600">
+                  Friction check — type 3+ words naming the reflex you missed to unlock Next:
+                </label>
+                <input id="triageReflect" class="friction-input" type="text" placeholder="State the rule you will use next time">
+              </div>` : ""}
+          </div>` : ""}
+        <div class="action-bar">
+          <button type="button" class="btn-ghost btn-sm" id="triagePrev">Prev</button>
+          <div style="display:flex;gap:8px">
+            ${!state.triageSubmitted
+              ? `<button type="button" class="btn-primary" id="triageCheck" ${state.triageChosen === null ? "disabled" : ""}>Check Reflex</button>`
+              : `<button type="button" class="btn-gold" id="triageNext" ${needReflect ? "disabled" : ""}>Next →</button>`}
+          </div>
+        </div>
+      </div>`;
+
+    root.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.triageSubmitted) return;
+        state.triageChosen = Number(btn.dataset.orig);
+        renderTriage();
+      });
+    });
+    const checkBtn = root.querySelector("#triageCheck");
+    if (checkBtn) checkBtn.addEventListener("click", () => {
+      state.triageSubmitted = true;
+      recordOutcome(item.id, item.tag, item.misconception, state.triageChosen === item.answerIndex);
+      renderTriage();
+    });
+    const refl = root.querySelector("#triageReflect");
+    if (refl) refl.addEventListener("input", () => {
+      const ok = refl.value.trim().split(/\s+/).filter(Boolean).length >= 3;
+      state.triageReflected = ok;
+      const nb = root.querySelector("#triageNext");
+      if (nb) nb.disabled = !ok;
+    });
+    const nextBtn = root.querySelector("#triageNext");
+    if (nextBtn) nextBtn.addEventListener("click", () => {
+      state.triageIdx = (state.triageIdx + 1) % items.length;
+      state.triageSubmitted = false; state.triageChosen = null; state.triageReflected = false;
+      renderTriage();
+    });
+    root.querySelector("#triagePrev").addEventListener("click", () => {
+      state.triageIdx = (state.triageIdx - 1 + items.length) % items.length;
+      state.triageSubmitted = false; state.triageChosen = null; state.triageReflected = false;
+      renderTriage();
+    });
+  }
+
+  function braceSvg(colorVar) {
+    return `<svg class="anat-brace" viewBox="0 0 120 18" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 3,2 C 3,10 9,10 16,10 L 52,10 C 57,10 60,12 60,16 C 60,12 63,10 68,10 L 104,10 C 111,10 117,10 117,2"
+            fill="none" stroke="var(--${colorVar})" stroke-width="2.2" stroke-linecap="round"/>
+    </svg>`;
+  }
+
+  function renderAnatomy() {
+    const root = document.getElementById("anatomyRoot");
+    const items = profile.anatomy;
+    const idx = state.anatomyIdx % items.length;
+    const item = items[idx];
+    const blankIndices = item.terms.map((t, i) => t.blank ? i : -1).filter(i => i >= 0);
+    if (state.anatomyActiveSlot === null || !blankIndices.includes(state.anatomyActiveSlot)) {
+      state.anatomyActiveSlot = blankIndices[0];
+    }
+
+    const correctVals = blankIndices.map(i => item.terms[i].value);
+    const bank = seededShuffle([...correctVals, ...item.distractors], item.id);
+    const allFilled = blankIndices.every(i => Boolean(state.anatomySlots[i]));
+    const allRight = state.anatomyChecked && blankIndices.every(i => state.anatomySlots[i] === item.terms[i].value);
+
+    root.innerHTML = `
+      <div class="meta-row">
+        <span class="tag-badge">${esc(item.tag)}</span>
+        <span class="counter">Structure ${idx + 1} / ${items.length}</span>
+      </div>
+      <div class="card">
+        <h2 class="prompt-title">${esc(item.title)}</h2>
+        <div class="scenario">${esc(item.analogy)}</div>
+        <div class="anatomy-strip" role="group" aria-label="Underbraced formula">
+          ${item.terms.map((t, ti) => {
+            const opHtml = t.op ? `<span class="anat-op">${esc(t.op)}</span>` : "";
+            const col = t.color === "white" ? "ink" : t.color;
+            let valHtml;
+            if (!t.blank) {
+              valHtml = `<span class="anat-val c-${esc(t.color)}">${esc(t.value)}</span>`;
+            } else {
+              const filled = state.anatomySlots[ti];
+              let scls = "anat-slot";
+              if (state.anatomyChecked) scls += (filled === t.value ? " correct" : " wrong");
+              else if (state.anatomyActiveSlot === ti) scls += " active-slot";
+              else if (filled) scls += " filled";
+              valHtml = `<button type="button" class="${scls}" data-slot="${ti}" ${state.anatomyChecked ? "disabled" : ""}>${esc(filled || "Tap tile")}</button>`;
+            }
+            return `<div class="anat-unit">${opHtml}<div class="anat-term">
+              <span class="anat-sym c-${esc(t.color)}">${fmtMath(t.symbol)}</span>
+              ${braceSvg(col)}
+              <span class="anat-meaning">${fmtMath(t.meaning)}</span>
+              ${valHtml}
+            </div></div>`;
+          }).join("")}
+        </div>
+        <div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-bottom:7px">
+            Anti-cheat bank (tap a blank above, then tap its exact value — includes distractors):
+          </div>
+          <div class="bank-wrap">
+            ${bank.map(val => {
+              const used = Object.values(state.anatomySlots).includes(val);
+              return `<button type="button" class="bank-tile ${used ? "chosen" : ""}" data-val="${esc(val)}" ${state.anatomyChecked ? "disabled" : ""}>${esc(val)}</button>`;
+            }).join("")}
+          </div>
+        </div>
+        ${state.anatomyChecked ? `
+          <div class="feedback ${allRight ? "ok" : "bad"}">
+            <div><strong>${allRight ? "Locked in!" : "Check the red braces above."}</strong> ${esc(item.resultLabel)}</div>
+            <div class="crosscheck">Key Insight: ${esc(item.takeaway)}</div>
+          </div>` : ""}
+        <div class="action-bar">
+          <button type="button" class="btn-ghost btn-sm" id="anatPrev">Prev</button>
+          <div style="display:flex;gap:8px">
+            ${!state.anatomyChecked
+              ? `<button type="button" class="btn-ghost btn-sm" id="anatClear">Clear</button>
+                 <button type="button" class="btn-primary" id="anatCheck" ${!allFilled ? "disabled" : ""}>Check Braces</button>`
+              : `<button type="button" class="btn-ghost btn-sm" id="anatRetry">Retry</button>
+                 <button type="button" class="btn-gold" id="anatNext">Next →</button>`}
+          </div>
+        </div>
+      </div>`;
+
+    root.querySelectorAll(".anat-slot").forEach(btn => {
+      btn.addEventListener("click", () => { state.anatomyActiveSlot = Number(btn.dataset.slot); renderAnatomy(); });
+    });
+    root.querySelectorAll(".bank-tile").forEach(btn => {
+      btn.addEventListener("click", () => {
+        if (state.anatomyChecked || state.anatomyActiveSlot === null) return;
+        state.anatomySlots[state.anatomyActiveSlot] = btn.dataset.val;
+        const nextEmpty = blankIndices.find(i => !state.anatomySlots[i]);
+        if (nextEmpty !== undefined) state.anatomyActiveSlot = nextEmpty;
+        renderAnatomy();
+      });
+    });
+    const clr = root.querySelector("#anatClear");
+    if (clr) clr.addEventListener("click", () => { state.anatomySlots = {}; state.anatomyActiveSlot = blankIndices[0]; renderAnatomy(); });
+    const chk = root.querySelector("#anatCheck");
+    if (chk) chk.addEventListener("click", () => {
+      state.anatomyChecked = true;
+      const ok = blankIndices.every(i => state.anatomySlots[i] === item.terms[i].value);
+      recordOutcome(item.id, item.tag, "", ok);
+      renderAnatomy();
+    });
+    const ret = root.querySelector("#anatRetry");
+    if (ret) ret.addEventListener("click", () => {
+      state.anatomySlots = {}; state.anatomyChecked = false; state.anatomyActiveSlot = blankIndices[0]; renderAnatomy();
+    });
+    const nxt = root.querySelector("#anatNext");
+    if (nxt) nxt.addEventListener("click", () => {
+      state.anatomyIdx = (state.anatomyIdx + 1) % items.length;
+      state.anatomySlots = {}; state.anatomyChecked = false; state.anatomyActiveSlot = null;
+      renderAnatomy();
+    });
+    root.querySelector("#anatPrev").addEventListener("click", () => {
+      state.anatomyIdx = (state.anatomyIdx - 1 + items.length) % items.length;
+      state.anatomySlots = {}; state.anatomyChecked = false; state.anatomyActiveSlot = null;
+      renderAnatomy();
+    });
+  }
+
+  function startPaceTimer(paceSec) {
+    if (timerId) clearInterval(timerId);
+    state.drillElapsed = 0;
+    timerId = setInterval(() => {
+      if (!state.paceOn || state.drillSubmitted) return;
+      state.drillElapsed += 1;
+      const el = document.getElementById("paceBadge");
+      if (el) {
+        const rem = paceSec - state.drillElapsed;
+        el.textContent = rem >= 0 ? `Pace ${rem}s` : `Over +${-rem}s`;
+        el.classList.toggle("over", rem < 0);
+      }
+    }, 1000);
+  }
+
+  function renderDrill() {
+    const root = document.getElementById("drillRoot");
+    if (state.drillPos >= state.drillQueue.length) {
+      if (timerId) clearInterval(timerId);
+      root.innerHTML = `
+        <div class="card" style="text-align:center">
+          <h2 class="prompt-title" style="color:var(--gold)">Drill Round Complete!</h2>
+          <p style="margin:0;color:var(--ink-soft)">You cleared every drill card (including spaced-repetition re-queues).</p>
+          <div><button type="button" class="btn-primary" id="restartDrills">Start Fresh Shuffled Round</button></div>
+        </div>`;
+      root.querySelector("#restartDrills").addEventListener("click", () => {
+        state.drillQueue = seededShuffle(profile.drills.map((_, i) => i), String(Date.now()));
+        state.drillPos = 0; state.drillSubmitted = false; state.drillChoice = null; state.drillReflected = false;
+        renderDrill();
+      });
+      return;
+    }
+
+    const item = profile.drills[state.drillQueue[state.drillPos]];
+    const pct = Math.round((state.drillPos / state.drillQueue.length) * 100);
+    if (!state.drillSubmitted) startPaceTimer(item.paceSec);
+
+    let inputArea = "";
+    if (item.type === "numeric") {
+      inputArea = `
+        <div class="input-row">
+          <input id="drillNumInput" class="num-input" type="text" inputmode="decimal" autocomplete="off"
+                 placeholder="Enter value" value="${esc(state.drillChoice ?? "")}" ${state.drillSubmitted ? "disabled" : ""}>
+          <span class="unit-lbl">${esc(item.unit || "")}</span>
+          <div class="char-bar" aria-label="Insert symbol">
+            <button type="button" class="char-btn" data-ins="-" ${state.drillSubmitted ? "disabled" : ""}>−</button>
+            <button type="button" class="char-btn" data-ins="." ${state.drillSubmitted ? "disabled" : ""}>.</button>
+          </div>
+        </div>`;
+    } else if (item.type === "mcq") {
+      const opts = seededShuffle(item.options.map((text, origIdx) => ({ text, origIdx })), item.id);
+      inputArea = `<div class="opt-list">
+        ${opts.map((o, k) => {
+          let cls = "opt-btn";
+          if (state.drillSubmitted) {
+            if (o.origIdx === item.answerIndex) cls += " correct";
+            else if (o.origIdx === state.drillChoice) cls += " wrong";
+          } else if (o.origIdx === state.drillChoice) cls += " selected";
+          return `<button type="button" class="${cls}" data-orig="${o.origIdx}" ${state.drillSubmitted ? "disabled" : ""}>
+            <span class="opt-key">${String.fromCharCode(65 + k)}</span><span>${esc(o.text)}</span>
+          </button>`;
+        }).join("")}
+      </div>`;
+    } else {
+      const bank = seededShuffle([item.answer, ...item.distractors], item.id);
+      inputArea = `<div class="bank-wrap">
+        ${bank.map(val => {
+          let cls = "bank-tile";
+          if (state.drillSubmitted) { if (val === item.answer) cls += " chosen"; }
+          else if (state.drillChoice === val) cls += " chosen";
+          return `<button type="button" class="${cls}" data-val="${esc(val)}" ${state.drillSubmitted ? "disabled" : ""}>${esc(val)}</button>`;
+        }).join("")}
+      </div>`;
+    }
+
+    let isCorrect = false;
+    if (state.drillSubmitted) {
+      if (item.type === "numeric") {
+        const parsed = Number(String(state.drillChoice || "").replace("−", "-").trim());
+        isCorrect = Number.isFinite(parsed) && Math.abs(parsed - Number(item.answer)) <= Number(item.tolerance ?? 0.01);
+      } else if (item.type === "mcq") isCorrect = state.drillChoice === item.answerIndex;
+      else isCorrect = state.drillChoice === item.answer;
+    }
+    const needReflect = state.drillSubmitted && !isCorrect && !state.drillReflected;
+
+    root.innerHTML = `
+      <div class="meta-row">
+        <span class="tag-badge">${esc(item.tag)} · ${esc(item.type.toUpperCase())}</span>
+        <div style="display:flex;align-items:center;gap:8px">
+          <span class="pace-pill" id="paceBadge">Pace ${item.paceSec}s</span>
+          <span class="counter">Card ${state.drillPos + 1} / ${state.drillQueue.length}</span>
+        </div>
+      </div>
+      <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+      <div class="card">
+        <h2 class="prompt-title">${esc(item.prompt)}</h2>
+        ${inputArea}
+        ${state.drillSubmitted ? `
+          <div class="feedback ${isCorrect ? "ok" : "bad"}">
+            <div><strong>${isCorrect ? "Correct!" : `Missed (re-queued in 2 cards). Answer: ${esc(item.type === "mcq" ? item.options[item.answerIndex] : item.answer)}`}</strong></div>
+            <div>${esc(item.explanation)}</div>
+            <div class="crosscheck">30-sec check: ${esc(item.crossCheck)}</div>
+            ${needReflect ? `
+              <div class="friction-box">
+                <label for="drillReflect" style="font-size:0.82rem;color:#ffd4d0;font-weight:600">
+                  Friction check — type 3+ words stating the rule you will use next time:
+                </label>
+                <input id="drillReflect" class="friction-input" type="text" placeholder="State the rule clearly">
+              </div>` : ""}
+          </div>` : ""}
+        <div class="action-bar">
+          <button type="button" class="btn-ghost btn-sm" id="togglePace">${state.paceOn ? "Pause Timer" : "Resume Timer"}</button>
+          ${!state.drillSubmitted
+            ? `<button type="button" class="btn-primary" id="drillCheck">Check Answer</button>`
+            : `<button type="button" class="btn-gold" id="drillNext" ${needReflect ? "disabled" : ""}>Next Drill →</button>`}
+        </div>
+      </div>`;
+
+    const numIn = root.querySelector("#drillNumInput");
+    if (numIn) {
+      numIn.addEventListener("input", () => { state.drillChoice = numIn.value; });
+      numIn.addEventListener("keydown", e => { if (e.key === "Enter" && !state.drillSubmitted) root.querySelector("#drillCheck")?.click(); });
+      root.querySelectorAll(".char-btn").forEach(cb => {
+        cb.addEventListener("click", () => {
+          const ch = cb.dataset.ins;
+          const start = numIn.selectionStart ?? numIn.value.length;
+          const end = numIn.selectionEnd ?? numIn.value.length;
+          numIn.setRangeText(ch, start, end, "end");
+          state.drillChoice = numIn.value;
+          numIn.focus();
+        });
+      });
+    }
+    root.querySelectorAll(".opt-btn").forEach(btn => {
+      btn.addEventListener("click", () => { state.drillChoice = Number(btn.dataset.orig); renderDrill(); });
+    });
+    root.querySelectorAll(".bank-tile").forEach(btn => {
+      btn.addEventListener("click", () => { state.drillChoice = btn.dataset.val; renderDrill(); });
+    });
+    root.querySelector("#togglePace").addEventListener("click", () => { state.paceOn = !state.paceOn; renderDrill(); });
+
+    const chk = root.querySelector("#drillCheck");
+    if (chk) chk.addEventListener("click", () => {
+      if (state.drillChoice === null || String(state.drillChoice).trim() === "") return;
+      state.drillSubmitted = true;
+      let ok = false;
+      if (item.type === "numeric") {
+        const parsed = Number(String(state.drillChoice).replace("−", "-").trim());
+        ok = Number.isFinite(parsed) && Math.abs(parsed - Number(item.answer)) <= Number(item.tolerance ?? 0.01);
+      } else if (item.type === "mcq") ok = state.drillChoice === item.answerIndex;
+      else ok = state.drillChoice === item.answer;
+
+      recordOutcome(item.id, item.tag, item.misconception, ok);
+      if (!ok) {
+        const curIdx = state.drillQueue[state.drillPos];
+        const insertAt = Math.min(state.drillQueue.length, state.drillPos + 3);
+        state.drillQueue.splice(insertAt, 0, curIdx);
+      }
+      renderDrill();
+    });
+
+    const refl = root.querySelector("#drillReflect");
+    if (refl) refl.addEventListener("input", () => {
+      const ok = refl.value.trim().split(/\s+/).filter(Boolean).length >= 3;
+      state.drillReflected = ok;
+      const nb = root.querySelector("#drillNext");
+      if (nb) nb.disabled = !ok;
+    });
+    const nxt = root.querySelector("#drillNext");
+    if (nxt) nxt.addEventListener("click", () => {
+      state.drillPos += 1; state.drillSubmitted = false; state.drillChoice = null; state.drillReflected = false;
+      renderDrill();
+    });
+  }
+
+  function renderReference() {
+    const root = document.getElementById("refRoot");
+    const tablesHtml = profile.reference.map(ref => `
+      <div class="table-wrapper" tabindex="0" role="region" aria-labelledby="cap-${esc(ref.id)}">
+        <table class="ref-table">
+          <caption id="cap-${esc(ref.id)}">${esc(ref.title)}</caption>
+          <thead>
+            <tr>${ref.headers.map(h => `<th scope="col">${esc(h)}</th>`).join("")}</tr>
+          </thead>
+          <tbody>
+            ${ref.rows.map(row => `<tr>
+              <th scope="row">${fmtMath(row[0])}</th>
+              ${row.slice(1).map((cell, ci) => `<td data-label="${esc(ref.headers[ci + 1])}">${fmtMath(cell)}</td>`).join("")}
+            </tr>`).join("")}
+          </tbody>
+        </table>
+      </div>`).join("");
+
+    const links = Array.isArray(profile.mediaLinks) ? profile.mediaLinks : [];
+    const mediaHtml = links.length ? `
+      <div class="card">
+        <h2 class="prompt-title">Companion Media &amp; Cheat Sheets</h2>
+        <div class="video-links">
+          ${links.map(l => `<a class="video-link" href="${esc(l.href)}" target="_blank" rel="noopener">${esc(l.label)}</a>`).join("")}
+        </div>
+      </div>` : "";
+
+    root.innerHTML = `${tablesHtml}${mediaHtml}`;
+  }
+
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = Array.from(document.querySelectorAll('[role="tabpanel"]'));
+
+  function selectTab(targetTab, moveFocus = false) {
+    tabs.forEach(t => {
+      const sel = t === targetTab;
+      t.setAttribute("aria-selected", String(sel));
+      t.toggleAttribute("focusgroupstart", sel);
+      if (sel && moveFocus) t.focus();
+    });
+    panels.forEach(p => {
+      const show = p.id === targetTab.dataset.panel;
+      if (show) { p.hidden = false; p.tabIndex = 0; }
+      else { p.hidden = "until-found"; p.removeAttribute("tabindex"); }
+    });
+  }
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener("click", () => selectTab(tab, false));
+    tab.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); selectTab(tabs[(i + 1) % tabs.length], true); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); selectTab(tabs[(i - 1 + tabs.length) % tabs.length], true); }
+      else if (e.key === "Home") { e.preventDefault(); selectTab(tabs[0], true); }
+      else if (e.key === "End") { e.preventDefault(); selectTab(tabs[tabs.length - 1], true); }
+    });
+  });
+  panels.forEach(p => {
+    p.addEventListener("beforematch", () => {
+      const owner = tabs.find(t => t.dataset.panel === p.id);
+      if (owner) selectTab(owner, false);
+    });
+  });
+
+  const dlg = document.getElementById("profileDialog");
+  const errBox = document.getElementById("profileError");
+  const jsonInput = document.getElementById("profileJsonInput");
+  const fileInput = document.getElementById("profileFileInput");
+
+  if (!("closedBy" in HTMLDialogElement.prototype)) {
+    dlg.addEventListener("click", event => {
+      if (event.target !== dlg) return;
+      const r = dlg.getBoundingClientRect();
+      const inside = r.top <= event.clientY && event.clientY <= r.top + r.height &&
+                     r.left <= event.clientX && event.clientX <= r.left + r.width;
+      if (!inside) dlg.close();
+    });
+  }
+
+  document.getElementById("openProfileBtn").addEventListener("click", () => {
+    errBox.hidden = true; errBox.textContent = "";
+    dlg.showModal();
+  });
+  document.getElementById("closeProfileBtn").addEventListener("click", () => dlg.close());
+
+  fileInput.addEventListener("change", async () => {
+    const file = fileInput.files && fileInput.files[0];
+    if (!file) return;
+    jsonInput.value = await file.text();
+  });
+
+  document.getElementById("applyProfileBtn").addEventListener("click", () => {
+    errBox.hidden = true; errBox.textContent = "";
+    let parsed;
+    try { parsed = JSON.parse(jsonInput.value); }
+    catch (e) { errBox.textContent = `JSON syntax error: ${e.message}`; errBox.hidden = false; return; }
+    const errs = validateProfile(parsed);
+    if (errs.length) {
+      errBox.textContent = `Profile rejected (${errs.length} error${errs.length > 1 ? "s" : ""}):\n- ${errs.join("\n- ")}`;
+      errBox.hidden = false;
+      return;
+    }
+    initProfile(parsed);
+    dlg.close();
+  });
+
+  document.getElementById("resetDefaultBtn").addEventListener("click", () => {
+    initProfile(embeddedProfile); errBox.hidden = true; dlg.close();
+  });
+
+  document.getElementById("exportTraceBtn").addEventListener("click", async () => {
+    const trace = JSON.stringify({ profileId: profile.profileId, domain: profile.domain, ...state.progress }, null, 2);
+    jsonInput.value = trace;
+    try { await navigator.clipboard.writeText(trace); } catch (_) {}
+  });
+
+  initProfile(embeddedProfile);
+})();
+</script>
+</body>
+</html>

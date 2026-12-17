@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/learning-engine/profile.v1.schema.json",
+  "title": "Learning Engine Profile v1.0",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "profileId",
+    "learnerName",
+    "domain",
+    "courseTitle",
+    "focusSummary",
+    "triage",
+    "anatomy",
+    "drills",
+    "reference"
+  ],
+  "properties": {
+    "schemaVersion": { "const": "1.0" },
+    "profileId": { "type": "string", "minLength": 1 },
+    "learnerName": { "type": "string", "minLength": 1 },
+    "domain": { "type": "string", "minLength": 1 },
+    "courseTitle": { "type": "string", "minLength": 1 },
+    "focusSummary": { "type": "string", "minLength": 1 },
+    "modeLabels": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": { "type": "string", "minLength": 1, "maxLength": 14 }
+    },
+    "mediaLinks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["label", "href"],
+        "properties": {
+          "label": { "type": "string", "minLength": 1 },
+          "href": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "triage": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "tag", "scenario", "question", "options", "answerIndex", "explanation", "crossCheck"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "tag": { "type": "string", "minLength": 1 },
+          "misconception": { "type": "string" },
+          "scenario": { "type": "string", "minLength": 1 },
+          "question": { "type": "string", "minLength": 1 },
+          "options": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } },
+          "answerIndex": { "type": "integer", "minimum": 0 },
+          "explanation": { "type": "string", "minLength": 1 },
+          "crossCheck": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "anatomy": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "tag", "title", "analogy", "terms", "distractors", "resultLabel", "takeaway"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "tag": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "analogy": { "type": "string", "minLength": 1 },
+          "terms": {
+            "type": "array",
+            "minItems": 2,
+            "items": {
+              "type": "object",
+              "required": ["op", "symbol", "color", "meaning", "value", "blank"],
+              "properties": {
+                "op": { "type": "string" },
+                "symbol": { "type": "string", "minLength": 1 },
+                "color": { "enum": ["blue", "red", "green", "gold", "white"] },
+                "meaning": { "type": "string", "minLength": 1 },
+                "value": { "type": "string", "minLength": 1 },
+                "blank": { "type": "boolean" }
+              }
+            }
+          },
+          "distractors": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+          "resultLabel": { "type": "string", "minLength": 1 },
+          "takeaway": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "drills": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "type", "tag", "paceSec", "prompt", "explanation", "crossCheck"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "type": { "enum": ["numeric", "mcq", "wordbank"] },
+          "tag": { "type": "string", "minLength": 1 },
+          "misconception": { "type": "string" },
+          "paceSec": { "type": "number", "minimum": 10, "maximum": 600 },
+          "prompt": { "type": "string", "minLength": 1 },
+          "answer": { "type": "string" },
+          "verifyExpr": { "type": "string" },
+          "tolerance": { "type": "number", "minimum": 0 },
+          "unit": { "type": "string" },
+          "options": { "type": "array", "minItems": 3, "items": { "type": "string", "minLength": 1 } },
+          "answerIndex": { "type": "integer", "minimum": 0 },
+          "distractors": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+          "explanation": { "type": "string", "minLength": 1 },
+          "crossCheck": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "reference": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id", "title", "headers", "rows"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string", "minLength": 1 },
+          "headers": { "type": "array", "minItems": 2, "items": { "type": "string", "minLength": 1 } },
+          "rows": { "type": "array", "minItems": 1, "items": { "type": "array", "items": { "type": "string" } } }
+        }
+      }
+    }
+  }
+}

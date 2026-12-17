@@ -1,0 +1,116 @@
+{
+  "schemaVersion": "1.0",
+  "profileId": "co583-or-reference-2026",
+  "learnerName": "Reference Learner",
+  "domain": "Operations Research",
+  "courseTitle": "CO-583 Operations Research — Reference Profile",
+  "focusSummary": "Final-tableau duality, Min-LP sensitivity signs, DP replacement & shortest-route, unbalanced transportation, and exam wildcards.",
+  "modeLabels": ["Triage", "Anatomy", "Drill", "Reference"],
+  "mediaLinks": [],
+  "triage": [
+    {
+      "id": "or-tr-1",
+      "tag": "Min-LP Sensitivity",
+      "misconception": "Applying Max-LP shadow price sign to a Min-LP <= constraint",
+      "scenario": "A Min LP report shows 'Calories <= 140' has Shadow Price = -0.125 and Allowable Decrease = 30. The cap tightens from 140 to 120.",
+      "question": "Which rule gives the exact change in minimum cost?",
+      "options": [
+        "Multiply (-20)(-0.125) = +2.5 cost increase",
+        "Multiply (-20)(+0.125) = -2.5 cost decrease",
+        "Re-solve the LP due to range violation",
+        "Leave optimal cost unchanged on <= bounds"
+      ],
+      "answerIndex": 0,
+      "explanation": "Cutting 140 to 120 is a decrease of 20 <= 30 (inside Allowable Decrease). Tightening a <= bound in a Min LP raises minimum cost by (-20)(-0.125) = +2.5.",
+      "crossCheck": "Tightening any constraint in a Min LP can never lower minimum cost."
+    },
+    {
+      "id": "or-tr-2",
+      "tag": "RHS Range Trap",
+      "misconception": "Using shadow price without testing RHS + Delta*(col s_i) >= 0",
+      "scenario": "In a Max final tableau, y_2* = 2, RHS = [1/3, 19/3, 24], and column s_2 = [-5/3, 4/3, 2]. Resource b_2 increases by +1.",
+      "question": "What happens when you check feasibility before pricing?",
+      "options": [
+        "Row 1 drops to -4/3 < 0, so shadow price is invalid",
+        "Shadow price holds and z* increases by +2",
+        "Only slack s_3 shifts while x_1 and x_3 stay fixed",
+        "The model becomes globally infeasible"
+      ],
+      "answerIndex": 0,
+      "explanation": "Testing RHS + Delta*(col s_2) gives 1/3 - 5/3 = -4/3 < 0 (allowable increase is only 0.2), so the basis changes and you must re-solve.",
+      "crossCheck": "Allowable increase = (1/3) / (5/3) = 0.2 < 1."
+    }
+  ],
+  "anatomy": [
+    {
+      "id": "or-an-1",
+      "tag": "DP Bellman (Replace)",
+      "title": "Replace in Year 3 at Age t = 2",
+      "analogy": "Jan 1 garage swap: sell your age-2 van, buy a brand-new age-0 van, drive it 12 months, then open Year 4's Age-1 sealed envelope.",
+      "terms": [
+        { "op": "",  "symbol": "s(2)",  "color": "green", "meaning": "Sell old age-2 van",      "value": "+75k",   "blank": false },
+        { "op": "−", "symbol": "I",     "color": "red",   "meaning": "Buy new age-0 van",       "value": "-100k",  "blank": false },
+        { "op": "+", "symbol": "r(0)",  "color": "blue",  "meaning": "Deliveries by new van",   "value": "+20k",   "blank": true  },
+        { "op": "−", "symbol": "c(0)",  "color": "red",   "meaning": "Repairs on new van",      "value": "-0.5k",  "blank": false },
+        { "op": "+", "symbol": "f₄(1)", "color": "gold",  "meaning": "Year 4 envelope (age 1)", "value": "+92.5k", "blank": true  }
+      ],
+      "distractors": ["+17k", "+69.5k", "+85k"],
+      "resultLabel": "= €87k (Replace beats €85k Keep by +€2k)",
+      "takeaway": "Buying age 0 and driving 12 months always lands at age 1 next year (never age 0)."
+    }
+  ],
+  "drills": [
+    {
+      "id": "or-dr-1",
+      "type": "numeric",
+      "tag": "Final Tableau Duality",
+      "misconception": "Using wrong basis order for c_B",
+      "paceSec": 60,
+      "prompt": "Given c_B = [6, 9, 0] and column s_2 of B^-1 = [-5/3, 4/3, 2], compute the hidden shadow price y_2*.",
+      "unit": "euros/unit",
+      "answer": "2",
+      "verifyExpr": "6*(-5/3) + 9*(4/3) + 0*2",
+      "tolerance": 0.01,
+      "explanation": "y_2* = 6(-5/3) + 9(4/3) + 0(2) = -10 + 12 + 0 = 2.",
+      "crossCheck": "Strong duality: 33(1) + 13(2) + 31(0) = 59 = z*."
+    },
+    {
+      "id": "or-dr-2",
+      "type": "numeric",
+      "tag": "Min-LP Sensitivity",
+      "misconception": "Flipping sign on negative shadow price",
+      "paceSec": 60,
+      "prompt": "In a Min LP, 'Calories <= 140' has Shadow Price = -0.125 (AD = 30). Cutting the cap to 120 changes minimum cost by how much?",
+      "unit": "cost change",
+      "answer": "2.5",
+      "verifyExpr": "(-20) * (-0.125)",
+      "tolerance": 0.01,
+      "explanation": "Delta RHS = -20 (inside AD = 30), so Delta z* = (-20)(-0.125) = +2.5.",
+      "crossCheck": "Tightening a <= cap in Min must increase minimum cost."
+    },
+    {
+      "id": "or-dr-3",
+      "type": "wordbank",
+      "tag": "Big-M Standard Form",
+      "misconception": "Adding +s instead of -S + R to >=",
+      "paceSec": 45,
+      "prompt": "Convert 4x_1 + x_2 >= 9 into Big-M standard form: 4x_1 + x_2 [___] = 9.",
+      "answer": "- S_1 + R_1",
+      "distractors": ["+ s_1", "- S_1", "+ R_1"],
+      "explanation": "A >= constraint subtracts surplus S_1 and adds artificial variable R_1.",
+      "crossCheck": "<= gets +s; = gets +R; >= gets -S + R."
+    }
+  ],
+  "reference": [
+    {
+      "id": "or-ref-1",
+      "title": "Max vs. Min Sign-Flip Matrix",
+      "headers": ["Feature", "Max LP", "Min LP"],
+      "rows": [
+        ["Shadow price on <=", "y_i* >= 0", "y_i* <= 0"],
+        ["Shadow price on >=", "y_i* <= 0", "y_i* >= 0"],
+        ["New variable worthwhile", "a^T y* < c_new", "c_new < a^T y*"]
+      ]
+    }
+  ]
+}

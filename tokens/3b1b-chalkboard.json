@@ -1,0 +1,30 @@
+{
+  "name": "3b1b-chalkboard",
+  "version": "1.0",
+  "palette": {
+    "bg": "#0b0e14",
+    "surface": "#111622",
+    "surface2": "#171f30",
+    "surface3": "#1e2940",
+    "border": "#26324a",
+    "borderStrong": "#3c4f73",
+    "ink": "#f0f3f8",
+    "inkSoft": "#b8c4d9",
+    "muted": "#8c9bb5",
+    "blue": "#58c4dd",
+    "red": "#fc6255",
+    "green": "#83c167",
+    "gold": "#f0d05a"
+  },
+  "semanticRoles": {
+    "blue": "Primary inflow, revenue, demand, or state variable",
+    "red": "Cost, loss, constraint penalty, or negative shock",
+    "green": "Resale, equilibrium, gain, or boundary condition",
+    "gold": "Future value, optimal target, or key structural invariant",
+    "white": "Neutral operator or structural framing"
+  },
+  "wcagTargets": {
+    "normalTextMinContrast": 4.5,
+    "largeTextMinContrast": 3.0
+  }
+}
